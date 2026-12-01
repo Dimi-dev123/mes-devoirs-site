@@ -1,0 +1,478 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden; /* Évite le défilement horizontal parasite sur mobile */
+    margin-top: 85px;
+    background-color: #080808;
+    font-family: sans-serif;
+}
+
+/* =========================================
+   HEADER & NAVIGATION
+   ========================================= */
+header {
+    width: 100%;
+    min-height: 85px;
+    background-color: #080808;
+    padding: 0 5%;
+    z-index: 1000;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+header .navbar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+header .navbar .logo h2 {
+    color: white;
+    white-space: nowrap;
+}
+
+header .navlinks {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(20px, 4vw, 70px); /* Espacement fluide selon la taille d'écran */
+    list-style: none;
+}
+
+header .navlinks a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+header .navlinks a:hover {
+    color: #c9a66b;
+}
+
+.navbar .btn {
+    padding: 8px 20px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* =========================================
+   SECTION ACCUEIL (HERO)
+   ========================================= */
+#acceuil {
+    width: 100%;
+    min-height: calc(100vh - 85px);
+    background-image: url(img12.PNG);
+    background-size: cover; /* Couvre tout l'écran proprement */
+    background-position: center;
+    background-color: black;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 60px 8%;
+}
+
+.content {
+    text-align: center;
+    color: white;
+    max-width: 650px;
+}
+
+.content h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem); /* Taille fluide entre 40px et 80px */
+    letter-spacing: clamp(4px, 1vw, 12px);
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+.content h2 {
+    font-size: clamp(1.2rem, 2.5vw, 1.875rem);
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+.content p {
+    font-style: italic;
+    font-weight: bold;
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+.content a {
+    display: inline-block;
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+    font-weight: bold;
+    border: 1px solid white;
+    padding: 14px 45px;
+    background-color: white;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.content a:hover {
+    background-color: #c9a66b;
+    border-color: #c9a66b;
+    color: white;
+}
+
+.content .titre {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.titre::before,
+.titre::after {
+    content: "";
+    width: 60px;
+    height: 1px;
+    background-color: white;
+}
+
+.titre span {
+    color: white;
+    font-size: 14px;
+    letter-spacing: 3px;
+}
+
+/* =========================================
+   SECTIONS COLLECTIONS & SERVICES
+   ========================================= */
+#collections,
+#services,
+#contact {
+    min-height: 100vh;
+    background: radial-gradient(circle at 85% 75%, rgba(120, 65, 25, 0.30), transparent 40%), #424242;
+    padding: 80px 5%;
+    text-align: center;
+}
+
+.tcollections,
+.t-services,
+.contact-titre {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+#collections .tcollections h2,
+.t-services h2,
+.contact-titre h2 {
+    color: #f8ebd5;
+    font-size: clamp(1.75rem, 3vw, 2.2rem);
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+#collections .tcollections p,
+.t-services p,
+.contact-titre p {
+    font-size: 16px;
+    color: #d99a45;
+    font-weight: bold;
+}
+
+.collection-container,
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.carte {
+    width: 100%;
+    border: 1px solid white;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.4s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.carte img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+}
+
+.carte h3 {
+    color: #f8ebd5;
+    font-weight: bold;
+}
+
+.carte p {
+    color: #d99a45;
+    font-weight: bold;
+}
+
+.carte button {
+    width: 160px;
+    height: 36px;
+    margin: 0 auto;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+    border: none;
+}
+
+.carte .wh {
+    color: white;
+    font-weight: bold;
+}
+
+.carte:hover,
+.service-carte:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(217, 154, 69, 0.25);
+}
+
+.service-carte {
+    width: 100%;
+    border: 1px solid white;
+    border-radius: 12px;
+    padding: 35px 25px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.service-carte h3 {
+    color: #f8ebd5;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.service-carte p {
+    color: #d99a45;
+    margin-bottom: 20px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+/* =========================================
+   SECTION CONTACT
+   ========================================= */
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Suppression de la virgule invalide */
+    gap: 40px;
+    align-items: stretch;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.contact-info {
+    border: 1px solid white;
+    border-radius: 12px;
+    padding: 35px;
+    color: white;
+    line-height: 1.8;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contact-info h3 {
+    color: #d99a45;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.contact-form {
+    border: 1px solid white;
+    border-radius: 12px;
+    padding: 35px;
+}
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    max-width: 450px;
+    padding: 15px;
+    margin-bottom: 20px;
+    background: white;
+    border: 1px solid black;
+    border-radius: 5px;
+    color: #080808; /* Texte noir pour être visible sur fond blanc */
+    outline: none;
+}
+
+.contact-form button {
+    background: white;
+    color: black;
+    font-weight: bold;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.4s;
+    width: 100%;
+    max-width: 220px;
+}
+
+.contact-form button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(217, 154, 69, 0.3);
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+.footer {
+    background: radial-gradient(circle at 85% 75%, rgba(120, 65, 25, 0.30), transparent 40%), #424242;
+    color: white;
+    padding: 60px 8% 30px;
+    border-top: 1px solid white;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.footer-box1,
+.footer-box2,
+.footer-box3 {
+    flex: 1;
+}
+
+.footer-box1 h3,
+.footer-box2 h3,
+.footer-box3 h3 {
+    color: #c9a66b;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.footer-box1 p,
+.footer-box2 p,
+.footer-box3 p {
+    color: white;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.footer-box2 a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin-bottom: 12px;
+    transition: 0.3s;
+}
+
+.footer-box2 a:hover {
+    color: #d99a45;
+}
+
+/* =========================================
+   MEDIA QUERIES (TABLETTE & MOBILE)
+   ========================================= */
+
+/* Tablettes et petits ordinateurs portables */
+@media screen and (max-width: 1024px) {
+    .collection-container,
+    .services-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #acceuil {
+        justify-content: center;
+    }
+}
+
+/* Tablettes portrait et grands smartphones */
+@media screen and (max-width: 768px) {
+    header {
+        height: auto;
+        padding: 15px 4%;
+    }
+
+    header .navbar {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    header .navlinks {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navbar .btn {
+        display: none;
+    }
+
+    body {
+        margin-top: 115px; /* Compense la hauteur du header sur 2 lignes */
+    }
+
+    .collection-container,
+    .services-container,
+    .contact-container {
+        grid-template-columns: 1fr; /* 1 seule colonne sur mobile */
+    }
+
+    .footer-container {
+        flex-direction: column;
+        gap: 35px;
+    }
+}
+
+/* Petits smartphones */
+@media screen and (max-width: 480px) {
+    header .navlinks a {
+        font-size: 14px;
+    }
+
+    .titre::before,
+    .titre::after {
+        width: 35px;
+    }
+
+    .contact-info,
+    .contact-form {
+        padding: 25px 15px;
+    }
+}
